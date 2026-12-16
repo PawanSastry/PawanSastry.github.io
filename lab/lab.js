@@ -1,4 +1,4 @@
-import { createAssistant, VARIANTS } from '../agent47/core.js?v=4';
+import { createAssistant, VARIANTS } from '../agent47/core.js?v=5';
 import { CASES, grade } from './evals.js?v=1';
 
 const $ = id => document.getElementById(id);
