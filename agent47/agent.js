@@ -1,6 +1,6 @@
 // Humunin: answers questions about Pawan Sastry's profile, and nothing else.
 // Common questions get instant scripted answers. Everything else goes to a small open
-// model (Qwen2.5 0.5B, ~300 MB, one-time download) that runs on the visitor's own device.
+// model (Qwen2.5 0.5B, ~300 MB, one-time download) that runs on the visitor's own device via WebGPU.
 
 const EMAIL = 'pawansastry47@gmail.com';
 const LINKEDIN = 'linkedin.com/in/pawan-sastry-01442537';
@@ -117,8 +117,7 @@ function warmUp(opts = {}) {
     const cached = await webllm.hasModelInCache(model).catch(() => false);
     if (opts.onlyIfCached && !cached) { loading = null; return; }
     if (!opts.quiet) status(cached ? 'Starting up…' : 'Getting ready (one-time download, ~300 MB)…');
-    const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
-    engine = await webllm.CreateWebWorkerMLCEngine(worker, model, {
+    engine = await webllm.CreateMLCEngine(model, {
       initProgressCallback: p => { $('a47Bar').style.width = Math.round((p.progress || 0) * 100) + '%'; }
     });
     status('');
