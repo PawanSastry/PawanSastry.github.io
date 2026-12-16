@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Humunin Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="lab.css?v=2">
+</head>
+<body>
+<header class="top">
+  <div class="wrap row">
+    <div><span class="eb">Humunin lab · not public</span><h1>A/B evals</h1></div>
+    <nav class="tabs" id="tabs"><a href="?v=a" data-v="a">Variant A</a><a href="?v=b" data-v="b">Variant B</a><a href="?v=compare" data-v="compare">Compare</a></nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section id="variant" hidden>
+    <div class="card info">
+      <div><h2 id="vlabel"></h2><p id="vdesc" class="muted"></p></div>
+      <div class="actions">
+        <button class="btn" id="load" type="button">Load model</button>
+        <button class="btn primary" id="run" type="button">Run evals</button>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+      <p class="muted small" id="status">Model not loaded.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Try it</h3><div class="log" id="log"></div>
+        <form id="f"><input id="q" placeholder="Ask a question…" autocomplete="off"><button class="btn primary">Ask</button></form></div>
+      <div class="card"><h3>Summary</h3><div id="summary" class="muted">No eval run yet for this variant.</div></div>
+    </div>
+    <div class="card"><h3>Results</h3><div class="tablewrap"><table id="results"><thead><tr><th>#</th><th>Type</th><th>Question</th><th>Answer</th><th>Path</th><th>Time</th><th>Result</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+  <section id="compare" hidden>
+    <div class="card"><h2>A vs B</h2><p class="muted">Uses the last saved run of each variant in this browser.</p><div id="cmpSummary"></div></div>
+    <div class="card"><div class="tablewrap"><table id="cmp"><thead><tr><th>#</th><th>Question</th><th>A</th><th>B</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+</main>
+<script type="module" src="lab.js?v=1"></script>
+</body>
+</html>
