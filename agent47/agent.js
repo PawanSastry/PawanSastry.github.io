@@ -1,6 +1,6 @@
 // Humunin: the live chat widget. Answers come from the shared core (core.js); the /lab pages
 // A/B-test variants of the same core. Change LIVE to promote a variant.
-import { createAssistant, VARIANTS, EMAIL } from './core.js?v=3';
+import { createAssistant, VARIANTS, EMAIL } from './core.js?v=4';
 const LIVE = VARIANTS.a;
 const assistant = createAssistant(LIVE);
 

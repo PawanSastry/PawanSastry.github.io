@@ -37,6 +37,7 @@ export const MSG = {
 
 export const VARIANTS = {
   a: { id: 'a', label: 'A · Qwen 0.5B, instructions only (current live)', model: 'Qwen2.5-0.5B-Instruct', guard: false, retrieval: false, verify: false, temperature: 0.1 },
+  c: { id: 'c', label: 'C · Qwen 0.5B + topic gate + retrieval + fact check', model: 'Qwen2.5-0.5B-Instruct', guard: true, retrieval: true, verify: true, temperature: 0 },
   b: { id: 'b', label: 'B · Qwen 1.5B + topic gate + retrieval + fact check', model: 'Qwen2.5-1.5B-Instruct', guard: true, retrieval: true, verify: true, temperature: 0 },
 };
 
@@ -92,6 +93,8 @@ export function retrieve(q, k = 3) {
 const norm = s => s.toLowerCase().replace(/[,\s$]/g, '');
 export function unsupported(answer, context) {
   const ctx = norm(context);
+  // Our own canned replies and the email address are never "made up" numbers.
+  answer = answer.replace(MSG.unknown, '').replace(MSG.offTopic, '').replace(/[\w.+-]+@[\w.-]+/g, '').replace(/linkedin\.com\/\S+/gi, '');
   const nums = answer.match(/\$?\d[\d,]*(\.\d+)?\s?(%|k|m\b|million|billion)?/gi) || [];
   return nums.map(n => n.trim()).filter(n => {
     const core = norm(n).replace(/million$/, 'm');

@@ -1,4 +1,4 @@
-import { createAssistant, VARIANTS } from '../agent47/core.js?v=3';
+import { createAssistant, VARIANTS } from '../agent47/core.js?v=4';
 import { CASES, grade } from './evals.js?v=1';
 
 const $ = id => document.getElementById(id);
@@ -27,14 +27,14 @@ function kpis(s) {
 
 if (v === 'compare') {
   $('compare').hidden = false;
-  const A = load('a'), B = load('b');
-  if (!A || !B) $('cmpSummary').innerHTML = `<p>Run evals on ${!A ? 'Variant A' : ''}${!A && !B ? ' and ' : ''}${!B ? 'Variant B' : ''} first.</p>`;
+  const runs = ['a', 'b', 'c'].map(id => [id, load(id)]).filter(x => x[1]);
+  if (runs.length < 2) $('cmpSummary').innerHTML = '<p>Run evals on at least two variants first.</p>';
   else {
-    $('cmpSummary').innerHTML = `<h3>A</h3>${kpis(summarize(A))}<h3>B</h3>${kpis(summarize(B))}`;
-    const bMap = Object.fromEntries(B.results.map(r => [r.id, r]));
-    $('cmp').querySelector('tbody').innerHTML = A.results.map(a => { const b = bMap[a.id] || {};
-      const cell = r => r.answer === undefined ? '–' : `<span class="pill ${r.pass ? 'pass' : 'fail'}">${r.pass ? 'pass' : 'fail'}</span> ${esc(r.answer)}${r.why ? `<span class="why">${esc(r.why)}</span>` : ''}`;
-      return `<tr><td>${a.id}</td><td>${esc(a.q)}</td><td class="ans">${cell(a)}</td><td class="ans">${cell(b)}</td></tr>`; }).join('');
+    $('cmpSummary').innerHTML = runs.map(([id, r]) => `<h3>${id.toUpperCase()} · ${esc(VARIANTS[id].label.split('·')[1] || '')}</h3>${kpis(summarize(r))}`).join('');
+    $('cmp').querySelector('thead').innerHTML = '<tr><th>#</th><th>Question</th>' + runs.map(([id]) => `<th>${id.toUpperCase()}</th>`).join('') + '</tr>';
+    const maps = runs.map(([, r]) => Object.fromEntries(r.results.map(x => [x.id, x])));
+    const cell = r => !r ? '–' : `<span class="pill ${r.pass ? 'pass' : 'fail'}">${r.pass ? 'pass' : 'fail'}</span> ${esc(r.answer)}${r.why ? `<span class="why">${esc(r.why)}</span>` : ''}`;
+    $('cmp').querySelector('tbody').innerHTML = runs[0][1].results.map(a => `<tr><td>${a.id}</td><td>${esc(a.q)}</td>${maps.map(m => `<td class="ans">${cell(m[a.id])}</td>`).join('')}</tr>`).join('');
   }
 } else {
   const cfg = VARIANTS[v] || VARIANTS.a;
