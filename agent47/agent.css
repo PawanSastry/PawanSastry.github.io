@@ -1,4 +1,4 @@
-/* Agent47: profile assistant. Uses the site's own tokens (--navy, --lime, --paper, --card, --line ...). */
+/* Humunin: profile assistant. Uses the site's own tokens (--navy, --lime, --paper, --card, --line ...). */
 .a47-launch{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:700 14px/1 'DM Sans',sans-serif;box-shadow:0 14px 34px rgba(18,32,68,.28);cursor:pointer;transition:transform .2s}
 .a47-launch:hover{transform:translateY(-2px)}
 .a47-badge{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--navy);display:grid;place-items:center;font:800 14px 'Manrope',sans-serif;letter-spacing:-.02em}
