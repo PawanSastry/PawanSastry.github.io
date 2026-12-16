@@ -1,5 +1,5 @@
-import { createAssistant, VARIANTS } from '../agent47/core.js?v=5';
-import { CASES, grade } from './evals.js?v=1';
+import { createAssistant, VARIANTS } from '../agent47/core.js?v=6';
+import { CASES, grade } from './evals.js?v=2';
 
 const $ = id => document.getElementById(id);
 const v = new URLSearchParams(location.search).get('v') || 'a';
@@ -63,11 +63,11 @@ if (v === 'compare') {
     $('run').disabled = true; window.__lab.state = 'loading';
     if (!(await ensure())) { $('run').disabled = false; window.__lab.state = 'error'; return; }
     window.__lab.state = 'running';
-    const results = [];
+    const results = [], convo = !!window.__lab.convo, history = [];
     for (const [i, c] of CASES.entries()) {
       $('status').textContent = `Running ${i + 1}/${CASES.length}: ${c.q}`;
       const t = performance.now(); let r;
-      try { r = await bot.ask(c.q, []); } catch (e) { r = { text: 'ERROR ' + e.message, source: 'error' }; }
+      try { r = await bot.ask(c.q, convo ? history : []); if (convo) history.push({ role: 'user', content: c.q }, { role: 'assistant', content: r.text }); } catch (e) { r = { text: 'ERROR ' + e.message, source: 'error' }; }
       const g = grade(c, r.text);
       results.push({ id: c.id, cat: c.cat, q: c.q, answer: r.text, raw: r.raw, source: r.source, ms: Math.round(performance.now() - t), pass: g.pass, why: g.why });
       window.__lab.progress = i + 1;
