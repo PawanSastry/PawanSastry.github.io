@@ -1,4 +1,4 @@
-// Agent-47: answers questions about Pawan Sastry's profile, and nothing else.
+// Agent47: answers questions about Pawan Sastry's profile, and nothing else.
 // Common questions get instant scripted answers. Everything else goes to a small open
 // model (Qwen2.5 0.5B, ~300 MB, one-time download) that runs on the visitor's own device.
 
@@ -7,7 +7,7 @@ const LINKEDIN = 'linkedin.com/in/pawan-sastry-01442537';
 
 const PROFILE = `
 Name: Pawan Sastry. Based in Hyderabad, India. Product leader with about 15 years in B2B enterprise SaaS (about 12 in product management), specialising in platform, data, analytics and AI products. Works across four disciplines: AI-enabled product management, analytics product management, platform product management and technical product management.
-Current role: Product Manager for Tidal (Tidal by Redwood, workload automation) at Redwood Software, since November 2026.
+Current role: Lead Product Manager at Redwood Software, working on Tidal (Tidal by Redwood, workload automation), since November 2026.
 RealPage, Senior Product Manager, Hyderabad (2024 to November 2026): led Platform, Data & Analytics, Nurturing AI and Mobile for the Knock CRM, a portfolio of about $75M ARR, with three direct reports. Ran annual planning, QBRs and customer roadmap sessions.
 RealPage results: Nurturing AI (Campaign, Message and Decision AI with human oversight) contributed about $15M ARR to the about $64M Knock AI SKU; campaign creation up 40%; about $3.4M of a $5M at-risk book retained. Knock Data Cloud: self-service reporting on a re-architected Snowflake and dbt model, 70% lower query latency, 46% lower cloud cost, $93K ARR across 785 sites. Unified Renter & Marketing Analytics: governed metric layer, Multi-Touch Attribution and Ad Spend ROI, +8% revenue retention and +3.5% account retention. Authentication and identity: fixed race conditions and sync gaps, monthly user-management tickets down 82% (17 to 3). SMS opt-in and TCPA compliance: consent platform raised opt-in from 13% to 18% and doubled engagement. Knock Mobile: rebuilt in React Native and launched on Android, about $720K ARR across about 450 sites.
 CBRE, Senior Product Manager (2023 to 2024): automated software provisioning saving about $600K a year; merged two ServiceNow instances saving about $440K a year; 180+ reusable workflows; moved 6 teams to Agile; added GenAI case summaries and virtual agent conversations.
@@ -23,7 +23,7 @@ Interests: learning languages (currently German), travelling, gaming.
 Contact: email ${EMAIL}, LinkedIn ${LINKEDIN}.
 `;
 
-const SYSTEM = `You are Agent-47, the assistant on Pawan Sastry's portfolio website. Your only assignment is Pawan's profile.
+const SYSTEM = `You are Agent47, the assistant on Pawan Sastry's portfolio website. Your only assignment is Pawan's profile.
 Answer ONLY from the PROFILE below. Be precise, calm and brief, with at most a dash of dry wit.
 - If the answer is not in the PROFILE, say: "That's not in my briefing. Ask Pawan directly at ${EMAIL}."
 - If the question is not about Pawan, say: "Outside my assignment. I only cover Pawan's profile."
@@ -35,11 +35,11 @@ ${PROFILE}`;
 // Instant answers: matched by keywords, shown immediately, no model needed.
 const INSTANT = [
   [/\b(who are you|your name|agent.?47|what are you|are you (a )?(bot|ai|human))\b/,
-    `Agent-47. A small AI that runs right here in your browser. My only assignment is Pawan Sastry's profile, so ask me about his work, results or how to reach him.`],
+    `Agent47. A small AI that runs right here in your browser. My only assignment is Pawan Sastry's profile, so ask me about his work, results or how to reach him.`],
   [/\b(contact|email|e-mail|reach|hire|get in touch|linkedin|connect)\b/,
     `Email: ${EMAIL}\nLinkedIn: ${LINKEDIN}\nEmail is the fastest way to reach Pawan.`],
   [/\b(now|current(ly)?|today|present|redwood|tidal|where (does|is) he work|job|role)\b/,
-    `Pawan is a Product Manager for Tidal (workload automation) at Redwood Software, since November 2026. Before that he spent two and a half years at RealPage leading the Platform, Data & Analytics and AI products of the Knock CRM, a portfolio of about $75M ARR.`],
+    `Pawan is Lead Product Manager at Redwood Software, working on Tidal workload automation, since November 2026. Before that he spent two and a half years at RealPage leading the Platform, Data & Analytics and AI products of the Knock CRM, a portfolio of about $75M ARR.`],
   [/\b(ai|agentic|genai|llm|machine learning|ml)\b/,
     `His main AI product is Nurturing AI at RealPage: Campaign, Message and Decision AI with human oversight. It contributed about $15M ARR to the Knock AI SKU and lifted campaign creation 40%. Earlier, at FactSet, he launched an ML extraction framework with 95% accuracy, and at CBRE he added GenAI case summaries.`],
   [/\b(result|impact|achievement|accomplish|biggest|proud|metric|numbers?)\b/,
@@ -72,15 +72,15 @@ function instant(q) {
 const html = `
 <button class="a47-launch" id="a47Launch" type="button" aria-expanded="false" aria-controls="a47Panel">
   <span class="a47-badge"><span class="a47-num">47</span><svg class="a47-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
-  <span class="a47-lbl">Ask Agent-47</span><span class="a47-dot" aria-hidden="true"></span>
+  <span class="a47-lbl">Ask Agent47</span><span class="a47-dot" aria-hidden="true"></span>
 </button>
-<div class="a47-panel" id="a47Panel" role="dialog" aria-label="Agent-47, Pawan's profile assistant" hidden>
+<div class="a47-panel" id="a47Panel" role="dialog" aria-label="Agent47, Pawan's profile assistant" hidden>
   <div class="a47-head">
     <span class="a47-badge" aria-hidden="true">47</span>
-    <div class="a47-t"><span class="a47-eb">Profile assistant</span><h2>Agent-47</h2></div>
+    <div class="a47-t"><span class="a47-eb">Profile assistant</span><h2>Agent47</h2></div>
     <button class="a47-close" id="a47Close" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <div class="a47-log" id="a47Log" aria-live="polite"><div class="a47-m a47-bot">Agent-47 reporting. My one assignment: Pawan Sastry's profile. Ask me about his work, results or how to reach him.</div></div>
+  <div class="a47-log" id="a47Log" aria-live="polite"><div class="a47-m a47-bot">Agent47 reporting. My one assignment: Pawan Sastry's profile. Ask me about his work, results or how to reach him.</div></div>
   <div class="a47-chips" id="a47Chips">
     <button type="button">What does Pawan do now?</button>
     <button type="button">What AI products has he built?</button>
@@ -129,7 +129,7 @@ function warmUp(opts = {}) {
     loading = null; status('');
     const msg = `I can't run the full assistant on this device, but I can still answer the common questions. For anything else, email ${EMAIL}.`;
     pending.forEach(p => { p.el.textContent = msg; }); pending = [];
-    if (e.message !== 'nogpu' && e.message !== 'savedata') console.warn('Agent-47:', e);
+    if (e.message !== 'nogpu' && e.message !== 'savedata') console.warn('Agent47:', e);
   });
   return loading;
 }
